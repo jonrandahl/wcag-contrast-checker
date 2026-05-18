@@ -1,0 +1,257 @@
+.contrast-checker {
+  background: var(--colour-background);
+  border-radius: var(--radius);
+  padding: calc(var(--space) * 2);
+  inline-size: 100%;
+  max-inline-size: 640px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-card);
+  /*
+    container-type required for --fluid() to resolve cqi units relative
+    to this component's inline size rather than the viewport.
+  */
+  container-type: inline-size;
+
+  & > header {
+    margin-bottom: calc(var(--space) * 1.5);
+
+    & > .title {
+      font-size: --fluid(1.1rem, 1.5rem);
+      margin: 0 0 0.5rem;
+      color: var(--colour-title);
+    }
+
+    & > .intro {
+      color: var(--colour-muted);
+      margin: 0;
+      font-size: --fluid(0.8rem, 0.9rem);
+    }
+  }
+
+  & > section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space);
+
+    & > form {
+      display: flex;
+      gap: var(--space);
+      flex-wrap: wrap;
+      justify-content: space-between;
+
+      & > fieldset {
+        border: 1px solid var(--colour-border);
+        border-radius: var(--radius);
+        padding: var(--space);
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        gap: 0.5rem;
+
+        & > label {
+          font-weight: 600;
+          font-size: --fluid(0.8rem, 0.9rem);
+        }
+
+        & > input[type="color"] {
+          inline-size: 3rem;
+          block-size: 2.5rem;
+          padding: 0.125rem;
+          border: 1px solid var(--colour-border);
+          border-radius: var(--radius);
+          cursor: pointer;
+        }
+
+        & > input[type="text"] {
+          padding: 0.5rem 0.75rem;
+          border: 1px solid var(--colour-border);
+          border-radius: var(--radius);
+          font-family: var(--font-mono);
+          font-size: --fluid(0.8rem, 0.9rem);
+          inline-size: 100%;
+
+          &:focus {
+            outline: 2px solid var(--colour-accent);
+            outline-offset: 2px;
+          }
+        }
+      }
+    }
+
+    & > button {
+      /* align-self: flex-start; */
+      background-color: none;
+      border: 1px solid var(--colour-border);
+      border-radius: var(--radius);
+      padding: 0.5rem 0.75rem;
+      cursor: pointer;
+      font-size: --fluid(1rem, 1.25rem);
+      /*
+        Explicit colour prevents browser UA stylesheets from overriding
+        inheritance and hiding the icon in dark mode.
+      */
+      color: var(--colour-foreground);
+      touch-action: manipulation;
+
+      &:hover {
+        background-color: var(--colour-page-bg);
+      }
+
+      &:focus {
+        outline: 2px solid var(--colour-accent);
+        outline-offset: 2px;
+      }
+    }
+
+    & > .preview {
+      /* Mobile first: panels stack vertically */
+      display: flex;
+      flex-direction: column;
+      gap: var(--space);
+
+      @media (min-width: 32rem) {
+        flex-direction: row;
+      }
+
+      & > .panel {
+        flex: 1;
+        border: 1px solid var(--colour-border);
+        border-radius: var(--radius);
+        padding: calc(var(--space) * 1.5);
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--space) / 2);
+
+        &:first-child {
+          background: var(--preview-bg, #ffffff);
+          color: var(--preview-fg, #000000);
+        }
+
+        &:last-child {
+          background: var(--preview-fg, #000000);
+          color: var(--preview-bg, #ffffff);
+        }
+
+        & > .caption {
+          /*
+            Pulled out of the preview colour context so it reads as UI chrome
+            rather than sample content. --colour-muted is not guaranteed to
+            contrast against all user-chosen colours, but the preview is
+            aria-hidden so this is a visual affordance only.
+          */
+          color: var(--colour-muted);
+          font-weight: 600;
+          font-size: --fluid(0.8rem, 0.9rem);
+          margin: 0;
+        }
+
+        & > .sample-text {
+          margin: 0;
+          font-size: --fluid(0.875rem, 1rem);
+
+          &.-large {
+            font-size: --fluid(1.1rem, 1.5rem);
+            font-weight: bold;
+          }
+        }
+      }
+    }
+
+    & > output {
+      display: block;
+
+      & > dl {
+        & > dd {
+          & > a {
+            color: var(--colour-accent);
+            font-weight: 600;
+            text-underline-offset: 0.2em;
+
+            &:hover {
+              text-decoration: none;
+            }
+
+            &:focus {
+              outline: 2px solid var(--colour-accent);
+              outline-offset: 2px;
+            }
+          }
+
+          &.-pass {
+            color: var(--colour-pass);
+
+            & > a {
+              color: var(--colour-pass);
+            }
+          }
+
+          &.-fail {
+            color: var(--colour-fail);
+
+            & > a {
+              color: var(--colour-fail);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  & > footer {
+    margin-block-start: calc(var(--space) * 1.5);
+    padding-block-start: var(--space);
+    border-block-start: 1px solid var(--colour-border);
+    font-size: --fluid(0.8rem, 0.85rem);
+
+    & > details {
+      margin-block-end: var(--space);
+
+      & > summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--colour-accent);
+        padding: 0.5rem 0;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      & > p {
+        margin: 0.5rem 0;
+        color: var(--colour-muted);
+      }
+
+      & > dl {
+        margin-block-start: var(--space);
+
+        & > dt {
+          color: var(--colour-accent);
+        }
+      }
+    }
+
+    & > p {
+      margin: 0.25rem 0;
+      color: var(--colour-muted);
+
+      & > a {
+        color: var(--colour-accent);
+
+        &:hover {
+          text-decoration: none;
+        }
+
+        &:focus {
+          outline: 2px solid var(--colour-accent);
+          outline-offset: 2px;
+        }
+      }
+    }
+
+    & > .credit {
+      margin-block-start: var(--space);
+      color: var(--colour-muted);
+    }
+  }
+}
