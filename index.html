@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="./style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WCAG Contrast Checker pen</title>
+</head>
+
+<body>
+  <header>
+    <h1 class="visually-hidden">WCAG Contrast Checker</h1>
+    <aside class="theme-toggle">
+      <input id="theme-toggle" class="theme-toggle-input" type="checkbox" />
+      <label for="theme-toggle" class="theme-toggle">Switch theme</label>
+    </aside>
+  </header>
+  <main>
+    <article class="contrast-checker">
+      <header>
+        <h1 class="title">WCAG Contrast Checker</h1>
+        <p class="intro">
+          Colour contrast is one of the most fundamental accessibility
+          requirements. Pick two colours and see whether they meet WCAG AA or
+          AAA standards for normal and large text.
+        </p>
+      </header>
+      <section aria-labelledby="checker-title">
+        <h2 class="checker-title">Colour Checker</h2>
+        <form id="colour-checker">
+          <fieldset>
+            <legend class="visually-hidden">Foreground colour</legend>
+            <label for="foreground-picker">Foreground</label>
+            <input type="color" id="foreground-picker" value="#000000" />
+            <label for="foreground-hex">Hex Value</label>
+            <input type="text" id="foreground-hex" value="#000000" maxlength="7" pattern="^#[0-9A-Fa-f]{6}$"
+              autocomplete="off" spellcheck="false" />
+          </fieldset>
+          <fieldset>
+            <legend class="visually-hidden">Background colour</legend>
+            <label for="background-picker">Background</label>
+            <input type="color" id="background-picker" value="#ffffff" />
+            <label for="background-hex">Hex Value</label>
+            <input type="text" id="background-hex" value="#ffffff" maxlength="7" pattern="^#[0-9A-Fa-f]{6}$"
+              autocomplete="off" spellcheck="false" />
+          </fieldset>
+        </form>
+        <button type="button" form="colour-checker" aria-label="Swap foreground and background colours">
+          &#8644;
+        </button>
+        <div class="preview" aria-hidden="true">
+          <div class="panel">
+            <p class="caption">Foreground on background</p>
+            <p class="sample-text">Sphinx of black quartz, judge my vow</p>
+            <p class="sample-text -large">Sphinx of black quartz, judge my vow</p>
+          </div>
+          <div class="panel">
+            <p class="caption">Background on foreground</p>
+            <p class="sample-text">Sphinx of black quartz, judge my vow</p>
+            <p class="sample-text -large">Sphinx of black quartz, judge my vow</p>
+          </div>
+        </div>
+        <!--
+            Note: output[form] association has historically inconsistent browser support.
+            Explicit association declared for semantic correctness; JavaScript handles functional updates independently.
+            Spec: https://html.spec.whatwg.org/multipage/form-elements.html#the-output-element
+          -->
+        <output form="colour-checker" aria-atomic="true"></output>
+      </section>
+      <footer>
+        <h2 class="visually-hidden">About this tool</h2>
+        <p id="level-link-hint" class="visually-hidden">
+          Opens WCAG level explanation below
+        </p>
+        <details id="wcag-reference">
+          <summary>Why does this matter?</summary>
+          <p>
+            Contrast ratios are not arbitrary numbers. They represent the
+            minimum difference between foreground and background colours that
+            allows people with low vision or colour blindness to read content
+            reliably.
+          </p>
+          <dl class="wcag-reference">
+            <dt id="wcag-term-aa">AA</dt>
+            <dd>
+              Minimum contrast ratio of 4.5:1 for normal text, 3:1 for large
+              text
+            </dd>
+            <dt id="wcag-term-aaa">AAA</dt>
+            <dd>
+              Enhanced contrast ratio of 7:1 for normal text, 4.5:1 for large
+              text
+            </dd>
+            <dt id="wcag-term-large">Large text</dt>
+            <dd>
+              18pt (24px) or larger for regular weight, 14pt (18.67px) or
+              larger for bold
+            </dd>
+          </dl>
+        </details>
+
+        <!--
+    Note: target="_blank" implicitly applies noopener behaviour in all
+    modern browsers since 2021. rel attributes omitted intentionally.
+  -->
+        <p>
+          <a href="https://www.w3.org/TR/WCAG21/#contrast-minimum" target="_blank">
+            WCAG 2.1 Success Criterion 1.4.3 Contrast (Minimum)
+          </a>
+        </p>
+
+        <p class="credit">
+          By
+          <a href="https://www.linkedin.com/in/jonrhumphrey" target="_blank">
+            Jon Humphrey
+          </a>
+          and pair programmed with
+          <a href="https://claude.ai" target="_blank">Claude</a>
+        </p>
+      </footer>
+    </article>
+  </main>
+  <script src="./script.js" type="module"></script>
+</body>
+
+</html>
