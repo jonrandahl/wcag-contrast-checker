@@ -122,8 +122,10 @@
         & > .preview-legend {
           margin: 0;
           padding-inline: 0.125rem;
-          font-size: --fluid(0.78rem, 0.88rem);
-          font-weight: 600;
+          font-size: --fluid(0.84rem, 0.95rem);
+          font-weight: 700;
+          line-height: 1.25;
+          letter-spacing: 0.01em;
           color: var(--colour-foreground);
         }
       }
