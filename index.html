@@ -106,7 +106,17 @@
           -->
         <output form="colour-checker" aria-atomic="true"></output>
         <div class="export-actions">
-          <button type="button" id="copy-css">Copy CSS (light + dark)</button>
+          <div class="export-buttons">
+            <button
+              type="button"
+              id="reset-form"
+              aria-label="Reset both colours to defaults"
+              title="Reset both colours"
+            >
+              Reset colours
+            </button>
+            <button type="button" id="copy-css">Copy CSS (light + dark)</button>
+          </div>
           <p id="copy-feedback" role="status" aria-live="polite"></p>
         </div>
       </section>

@@ -18,6 +18,7 @@ const backgroundHex = document.getElementById('background-hex');
 const swapButton = document.querySelector('button[aria-label="Swap foreground and background colours"]');
 const foregroundResetButton = document.querySelector('[data-reset-target="foreground"]');
 const backgroundResetButton = document.querySelector('[data-reset-target="background"]');
+const resetFormButton = document.getElementById('reset-form');
 const copyCssButton = document.getElementById('copy-css');
 const copyFeedback = document.getElementById('copy-feedback');
 const preview = document.querySelector('.preview');
@@ -242,6 +243,12 @@ backgroundResetButton?.addEventListener('click', () => {
   backgroundPicker.focus();
 });
 
+resetFormButton?.addEventListener('click', () => {
+  setColours(DEFAULT_FOREGROUND, DEFAULT_BACKGROUND);
+  setFeedback('Colours reset to defaults.');
+  foregroundPicker.focus();
+});
+
 copyCssButton?.addEventListener('click', async () => {
   const fg = normaliseHex(foregroundPicker.value);
   const bg = normaliseHex(backgroundPicker.value);
@@ -255,8 +262,7 @@ copyCssButton?.addEventListener('click', async () => {
 
   try {
     await writeClipboardText(cssSnippet);
-    setFeedback('Copied CSS snippet and reset colours to defaults.');
-    setColours(DEFAULT_FOREGROUND, DEFAULT_BACKGROUND);
+    setFeedback('Copied CSS snippet to clipboard.');
     foregroundPicker.focus();
   } catch {
     setFeedback('Could not copy to clipboard. Please try again.', true);
