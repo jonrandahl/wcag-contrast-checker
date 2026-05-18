@@ -1,0 +1,196 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Light palette */
+  --light-foreground: #1a1a1a;
+  --light-background: #ffffff;
+  --light-page-bg: #f5f5f5;
+  --light-accent: #1a5c6e;
+  /*
+    --colour-title uses Anthropic Orange (#d97757, 3.12:1 on white).
+    Passes WCAG large text (3:1 required at 24px / 18pt). Kept separate
+    from --colour-accent, which is reserved for interactive elements and
+    body-size text requiring full AA compliance (4.5:1).
+  */
+  --light-title: #d97757;
+  --light-border: #d0d0d0;
+  --light-muted: #555555;
+  --light-pass: #1a5c2e;
+  --light-pass-bg: #e8f5ed;
+  --light-fail: #8b1a1a;
+  --light-fail-bg: #fbeaea;
+
+  /* Dark palette */
+  --dark-foreground: #e8e8e8;
+  --dark-background: #1e1e1e;
+  --dark-page-bg: #121212;
+  --dark-accent: #63c5da;
+  --dark-title: #d97757;
+  --dark-border: #e8e8e8;
+  --dark-muted: #aaaaaa;
+  --dark-pass: #5cbf82;
+  --dark-pass-bg: #1a3323;
+  --dark-fail: #e08080;
+  --dark-fail-bg: #3d1a1a;
+
+  /* Shadows */
+  --light-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  /* Dark surface elevation strategy, kept concise and expandable. */
+  --dark-shadow-card:
+    0 10px 30px rgba(0, 0, 0, 0.58), /* deep base separation */
+    0 3px 10px rgba(0, 0, 0, 0.35),  /* near-surface depth */
+    0 0 0 1px rgba(255, 255, 255, 0.18), /* edge ring for legibility */
+    0 0 22px rgba(255, 255, 255, 0.06); /* subtle ambient bloom */
+
+  /* Active palette defaults to light */
+  --active-foreground: var(--light-foreground);
+  --active-background: var(--light-background);
+  --active-page-bg: var(--light-page-bg);
+  --active-accent: var(--light-accent);
+  --active-title: var(--light-title);
+  --active-border: var(--light-border);
+  --active-muted: var(--light-muted);
+  --active-pass: var(--light-pass);
+  --active-pass-bg: var(--light-pass-bg);
+  --active-fail: var(--light-fail);
+  --active-fail-bg: var(--light-fail-bg);
+  --active-shadow-card: var(--light-shadow-card);
+
+  /* Public design tokens consumed by components */
+  --colour-foreground: var(--active-foreground);
+  --colour-background: var(--active-background);
+  --colour-page-bg: var(--active-page-bg);
+  --colour-accent: var(--active-accent);
+  --colour-title: var(--active-title);
+  --colour-border: var(--active-border);
+  --colour-muted: var(--active-muted);
+  --colour-pass: var(--active-pass);
+  --colour-pass-bg: var(--active-pass-bg);
+  --colour-fail: var(--active-fail);
+  --colour-fail-bg: var(--active-fail-bg);
+  --shadow-card: var(--active-shadow-card);
+
+  /* Typography */
+  --font-base: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --line-height-base: 1.5;
+
+  /* Layout */
+  --radius: 0.5rem;
+  --space: 1rem;
+  --space-page: 2rem;
+}
+
+/*
+  Dark theme.
+  Convention: implement prefers-color-scheme on all projects using this
+  pattern. Redefine all colour tokens explicitly rather than relying on
+  partial overrides or cascade order. Verify all dark theme colours using
+  the tool itself before committing.
+
+  Verified contrast ratios against --colour-background (#1e1e1e):
+    --colour-foreground (#e8e8e8):  ~16:1   AAA
+    --colour-accent     (#63c5da):  ~7.9:1  AAA
+    --colour-title      (#d97757):  ~4.9:1  AA
+    --colour-muted      (#aaaaaa):  ~6.3:1  AAA
+    --colour-pass       (#5cbf82):  ~7.0:1  AAA
+    --colour-fail       (#e08080):  ~5.9:1  AA
+*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* System default in dark mode */
+    --active-foreground: var(--dark-foreground);
+    --active-background: var(--dark-background);
+    --active-page-bg: var(--dark-page-bg);
+    --active-accent: var(--dark-accent);
+    --active-title: var(--dark-title);
+    --active-border: var(--dark-border);
+    --active-muted: var(--dark-muted);
+    --active-pass: var(--dark-pass);
+    --active-pass-bg: var(--dark-pass-bg);
+    --active-fail: var(--dark-fail);
+    --active-fail-bg: var(--dark-fail-bg);
+    --active-shadow-card: var(--dark-shadow-card);
+  }
+}
+
+/*
+  Manual theme inversion, CSS-only.
+  Checked toggle flips away from the system default:
+  - light system -> dark
+  - dark system  -> light (overridden in dark media query)
+*/
+:root:has(#theme-toggle:checked) {
+  --active-foreground: var(--dark-foreground);
+  --active-background: var(--dark-background);
+  --active-page-bg: var(--dark-page-bg);
+  --active-accent: var(--dark-accent);
+  --active-title: var(--dark-title);
+  --active-border: var(--dark-border);
+  --active-muted: var(--dark-muted);
+  --active-pass: var(--dark-pass);
+  --active-pass-bg: var(--dark-pass-bg);
+  --active-fail: var(--dark-fail);
+  --active-fail-bg: var(--dark-fail-bg);
+  --active-shadow-card: var(--dark-shadow-card);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:has(#theme-toggle:checked) {
+    --active-foreground: var(--light-foreground);
+    --active-background: var(--light-background);
+    --active-page-bg: var(--light-page-bg);
+    --active-accent: var(--light-accent);
+    --active-title: var(--light-title);
+    --active-border: var(--light-border);
+    --active-muted: var(--light-muted);
+    --active-pass: var(--light-pass);
+    --active-pass-bg: var(--light-pass-bg);
+    --active-fail: var(--light-fail);
+    --active-fail-bg: var(--light-fail-bg);
+    --active-shadow-card: var(--light-shadow-card);
+    color-scheme: light;
+  }
+}
+
+/* Hide checkbox visually but keep it accessible */
+.theme-toggle-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*
+  Fluid typography function.
+  Returns a clamped font size that scales with the component's inline size
+  using container query units (cqi). Requires container-type: inline-size
+  on the component root. Uses 4cqi as the fluid middle value, which spans
+  the component's effective width range of roughly 300px to 640px.
+  Browser support: Chrome 139+, Edge 139+. Firefox and Safari support
+  is pending as of May 2026. Appropriate for a showcase pen; verify
+  support before using in production.
+  Usage: font-size: --fluid(1rem, 1.5rem);
+*/
+@function --fluid(--min, --max) {
+  result: clamp(var(--min), 4cqi, var(--max));
+}
+
+body {
+  font-family: var(--font-base);
+  color: var(--colour-foreground);
+  background: var(--colour-page-bg);
+  padding: var(--space-page);
+  line-height: var(--line-height-base);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}

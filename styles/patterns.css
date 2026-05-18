@@ -1,0 +1,23 @@
+/*
+  Definition list grid pattern.
+  Applied site-wide to all dl elements.
+  Override with a modifier class where individual variation is needed.
+*/
+dl {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem var(--space);
+  align-items: baseline;
+}
+
+dt {
+  font-weight: 600;
+  color: var(--colour-foreground);
+}
+
+dd {
+  margin: 0;
+}
+

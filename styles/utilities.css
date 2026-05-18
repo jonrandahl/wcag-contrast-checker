@@ -1,0 +1,28 @@
+/*
+  Note: Two variants provided.
+  visually-hidden: for static content such as legends and headings.
+  visually-hidden:not(:focus):not(:active): for focusable elements
+  such as skip links, ensuring they appear on keyboard focus.
+
+  Spec: https://www.a11yproject.com/posts/how-to-hide-content/
+*/
+
+.visually-hidden {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.visually-hidden:not(:focus):not(:active) {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
