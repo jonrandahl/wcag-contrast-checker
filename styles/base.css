@@ -41,6 +41,21 @@
   --dark-radio-selected-bg: #7ee0bf;
   --dark-radio-selected-fg: #0f1f24;
 
+  /* High-contrast palette */
+  --hc-foreground: #ffffff;
+  --hc-background: #000000;
+  --hc-page-bg: #000000;
+  --hc-accent: #00ffff;
+  --hc-title: #ffd700;
+  --hc-border: #ffffff;
+  --hc-muted: #f2f2f2;
+  --hc-pass: #63ff9b;
+  --hc-pass-bg: #00210f;
+  --hc-fail: #ff9d9d;
+  --hc-fail-bg: #2e0000;
+  --hc-radio-selected-bg: #ffffff;
+  --hc-radio-selected-fg: #000000;
+
   /* Shadows */
   --light-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
   /* Dark surface elevation strategy, kept concise and expandable. */
@@ -177,6 +192,24 @@
   --active-fail-bg: var(--dark-fail-bg);
   --active-radio-selected-bg: var(--dark-radio-selected-bg);
   --active-radio-selected-fg: var(--dark-radio-selected-fg);
+  --active-shadow-card: var(--dark-shadow-card);
+  color-scheme: dark;
+}
+
+:root:has(#theme-contrast:checked) {
+  --active-foreground: var(--hc-foreground);
+  --active-background: var(--hc-background);
+  --active-page-bg: var(--hc-page-bg);
+  --active-accent: var(--hc-accent);
+  --active-title: var(--hc-title);
+  --active-border: var(--hc-border);
+  --active-muted: var(--hc-muted);
+  --active-pass: var(--hc-pass);
+  --active-pass-bg: var(--hc-pass-bg);
+  --active-fail: var(--hc-fail);
+  --active-fail-bg: var(--hc-fail-bg);
+  --active-radio-selected-bg: var(--hc-radio-selected-bg);
+  --active-radio-selected-fg: var(--hc-radio-selected-fg);
   --active-shadow-card: var(--dark-shadow-card);
   color-scheme: dark;
 }
