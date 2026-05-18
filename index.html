@@ -43,7 +43,18 @@
         <form id="colour-checker">
           <fieldset>
             <legend class="visually-hidden">Foreground colour</legend>
-            <label for="foreground-picker">Foreground</label>
+            <div class="fieldset-heading">
+              <label for="foreground-picker">Foreground</label>
+              <button
+                type="button"
+                class="reset-colour"
+                data-reset-target="foreground"
+                aria-label="Reset foreground colour to default #000000"
+                title="Reset foreground colour"
+              >
+                <span aria-hidden="true">↺</span>
+              </button>
+            </div>
             <input type="color" id="foreground-picker" value="#000000" />
             <label for="foreground-hex">Hex Value</label>
             <input type="text" id="foreground-hex" value="#000000" maxlength="7" pattern="^#[0-9A-Fa-f]{6}$"
@@ -51,7 +62,18 @@
           </fieldset>
           <fieldset>
             <legend class="visually-hidden">Background colour</legend>
-            <label for="background-picker">Background</label>
+            <div class="fieldset-heading">
+              <label for="background-picker">Background</label>
+              <button
+                type="button"
+                class="reset-colour"
+                data-reset-target="background"
+                aria-label="Reset background colour to default #ffffff"
+                title="Reset background colour"
+              >
+                <span aria-hidden="true">↺</span>
+              </button>
+            </div>
             <input type="color" id="background-picker" value="#ffffff" />
             <label for="background-hex">Hex Value</label>
             <input type="text" id="background-hex" value="#ffffff" maxlength="7" pattern="^#[0-9A-Fa-f]{6}$"
@@ -83,6 +105,10 @@
             Spec: https://html.spec.whatwg.org/multipage/form-elements.html#the-output-element
           -->
         <output form="colour-checker" aria-atomic="true"></output>
+        <div class="export-actions">
+          <button type="button" id="copy-css">Copy CSS (light + dark)</button>
+          <p id="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
       </section>
       <footer>
         <h2 class="visually-hidden">About this tool</h2>

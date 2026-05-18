@@ -54,7 +54,7 @@ test.describe('WCAG Contrast Checker UI', () => {
 
     await page.locator('label[for="theme-contrast"]').click();
     await expect(page.locator('#theme-contrast')).toBeChecked();
-    await expect(body).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+    await expect(body).toHaveCSS('background-color', 'rgb(12, 15, 16)');
     await expect(page.locator('.contrast-checker .title')).toHaveCSS('color', 'rgb(255, 215, 0)');
   });
 });

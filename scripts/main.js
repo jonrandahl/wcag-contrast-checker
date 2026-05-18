@@ -7,15 +7,80 @@
 
 import { contrastRatio, wcagLevel } from './contrast.js';
 
+const DEFAULT_FOREGROUND = '#000000';
+const DEFAULT_BACKGROUND = '#ffffff';
+
 // DOM references
 const foregroundPicker = document.getElementById('foreground-picker');
 const foregroundHex = document.getElementById('foreground-hex');
 const backgroundPicker = document.getElementById('background-picker');
 const backgroundHex = document.getElementById('background-hex');
 const swapButton = document.querySelector('button[aria-label="Swap foreground and background colours"]');
+const foregroundResetButton = document.querySelector('[data-reset-target="foreground"]');
+const backgroundResetButton = document.querySelector('[data-reset-target="background"]');
+const copyCssButton = document.getElementById('copy-css');
+const copyFeedback = document.getElementById('copy-feedback');
 const preview = document.querySelector('.preview');
 const output = document.querySelector('output');
 const wcagReference = document.getElementById('wcag-reference');
+
+const setFeedback = (message, isError = false) => {
+  if (!copyFeedback) return;
+  copyFeedback.textContent = message;
+  copyFeedback.classList.toggle('-error', isError);
+};
+
+const setColours = (fg, bg) => {
+  foregroundPicker.value = fg;
+  foregroundHex.value = fg;
+  backgroundPicker.value = bg;
+  backgroundHex.value = bg;
+  update();
+};
+
+const buildCssSnippet = (fg, bg) => {
+  const ratio = contrastRatio(fg, bg);
+  const normalLevel = wcagLevel(ratio);
+  const largeLevel = wcagLevel(ratio, true);
+
+  return `:root {
+  /* Contrast ratio: ${ratio}:1 (${normalLevel} normal text, ${largeLevel} large text) */
+  --colour-foreground: ${fg};
+  --colour-background: ${bg};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Auto-inverted from the light pair. Swap values if you prefer identical colours in dark mode. */
+    /* Contrast ratio: ${ratio}:1 (${normalLevel} normal text, ${largeLevel} large text) */
+    --colour-foreground: ${bg};
+    --colour-background: ${fg};
+  }
+}
+`;
+};
+
+const writeClipboardText = async text => {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const fallback = document.createElement('textarea');
+  fallback.value = text;
+  fallback.setAttribute('readonly', '');
+  fallback.style.position = 'fixed';
+  fallback.style.top = '-9999px';
+  document.body.appendChild(fallback);
+  fallback.select();
+
+  const copied = document.execCommand('copy');
+  document.body.removeChild(fallback);
+
+  if (!copied) {
+    throw new Error('Clipboard copy failed');
+  }
+};
 
 /**
  * Normalises a hex colour string, ensuring it has a # prefix.
@@ -147,10 +212,13 @@ const update = () => {
  * @returns {void}
  */
 const syncInputs = (picker, hex) => {
-  picker.addEventListener('change', () => {
+  const syncPickerToHex = () => {
     hex.value = picker.value;
     update();
-  });
+  };
+
+  picker.addEventListener('input', syncPickerToHex);
+  picker.addEventListener('change', syncPickerToHex);
 
   hex.addEventListener('input', () => {
     const normalised = normaliseHex(hex.value);
@@ -159,6 +227,41 @@ const syncInputs = (picker, hex) => {
     update();
   });
 };
+
+foregroundResetButton?.addEventListener('click', () => {
+  foregroundPicker.value = DEFAULT_FOREGROUND;
+  foregroundHex.value = DEFAULT_FOREGROUND;
+  update();
+  foregroundPicker.focus();
+});
+
+backgroundResetButton?.addEventListener('click', () => {
+  backgroundPicker.value = DEFAULT_BACKGROUND;
+  backgroundHex.value = DEFAULT_BACKGROUND;
+  update();
+  backgroundPicker.focus();
+});
+
+copyCssButton?.addEventListener('click', async () => {
+  const fg = normaliseHex(foregroundPicker.value);
+  const bg = normaliseHex(backgroundPicker.value);
+
+  if (!fg || !bg) {
+    setFeedback('Enter valid six-digit hex colours before copying.', true);
+    return;
+  }
+
+  const cssSnippet = buildCssSnippet(fg, bg);
+
+  try {
+    await writeClipboardText(cssSnippet);
+    setFeedback('Copied CSS snippet and reset colours to defaults.');
+    setColours(DEFAULT_FOREGROUND, DEFAULT_BACKGROUND);
+    foregroundPicker.focus();
+  } catch {
+    setFeedback('Could not copy to clipboard. Please try again.', true);
+  }
+});
 
 // Swap foreground and background colours
 swapButton.addEventListener('click', () => {
