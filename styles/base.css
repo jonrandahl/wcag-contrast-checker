@@ -19,8 +19,8 @@
   --light-title: #d97757;
   --light-border: #d0d0d0;
   --light-muted: #555555;
-  --light-pass: #1a5c2e;
-  --light-pass-bg: #e8f5ed;
+  --light-pass: #305038;
+  --light-pass-bg: #e8f7ec;
   --light-fail: #8b1a1a;
   --light-fail-bg: #fbeaea;
   --light-radio-selected-bg: #0f6b53;
@@ -34,8 +34,8 @@
   --dark-title: #d97757;
   --dark-border: #e8e8e8;
   --dark-muted: #aaaaaa;
-  --dark-pass: #5cbf82;
-  --dark-pass-bg: #1a3323;
+  --dark-pass: #bdd1b3;
+  --dark-pass-bg: #173628;
   --dark-fail: #e08080;
   --dark-fail-bg: #3d1a1a;
   --dark-radio-selected-bg: #7ee0bf;
