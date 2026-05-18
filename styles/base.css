@@ -44,7 +44,7 @@
   /* High-contrast palette */
   --hc-foreground: #ffffff;
   --hc-background: #000000;
-  --hc-page-bg: #000000;
+  --hc-page-bg: #0c0f10;
   --hc-accent: #00ffff;
   --hc-title: #ffd700;
   --hc-border: #ffffff;
@@ -64,6 +64,9 @@
     0 3px 10px rgba(0, 0, 0, 0.35),  /* near-surface depth */
     0 0 0 1px rgba(255, 255, 255, 0.18), /* edge ring for legibility */
     0 0 22px rgba(255, 255, 255, 0.06); /* subtle ambient bloom */
+  --hc-shadow-card:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 0 6px rgba(0, 255, 255, 0.22);
 
   /* Active palette defaults to light */
   --active-foreground: var(--light-foreground);
@@ -210,7 +213,7 @@
   --active-fail-bg: var(--hc-fail-bg);
   --active-radio-selected-bg: var(--hc-radio-selected-bg);
   --active-radio-selected-fg: var(--hc-radio-selected-fg);
-  --active-shadow-card: var(--dark-shadow-card);
+  --active-shadow-card: var(--hc-shadow-card);
   color-scheme: dark;
 }
 
