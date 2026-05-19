@@ -21,9 +21,9 @@ const backgroundResetButton = document.querySelector('[data-reset-target="backgr
 const resetFormButton = document.getElementById('reset-form');
 const copyCssButton = document.getElementById('copy-css');
 const copyFeedback = document.getElementById('copy-feedback');
-const cssPreview = document.getElementById('css-preview');
-const cssSnippet = document.querySelector('.css-snippet');
 const resetConfirmDialog = document.getElementById('reset-confirm-dialog');
+const copyCssDialog = document.getElementById('copy-css-dialog');
+const cssPreview = document.getElementById('css-preview');
 const preview = document.querySelector('.preview');
 const output = document.querySelector('output');
 const wcagReference = document.getElementById('wcag-reference');
@@ -50,12 +50,6 @@ const setFeedback = (message, isError = false) => {
       copyFeedback.classList.remove('-error');
     }, 280);
   }, 2400);
-};
-
-const renderCssPreview = (fg, bg) => {
-  if (!cssPreview || !cssSnippet) return;
-  cssPreview.textContent = buildCssSnippet(fg, bg);
-  cssSnippet.classList.remove('-hidden');
 };
 
 const setColours = (fg, bg) => {
@@ -272,12 +266,6 @@ backgroundResetButton?.addEventListener('click', () => {
 
 const applyGlobalReset = () => {
   setColours(DEFAULT_FOREGROUND, DEFAULT_BACKGROUND);
-  if (cssSnippet) {
-    cssSnippet.classList.add('-hidden');
-  }
-  if (cssPreview) {
-    cssPreview.textContent = '';
-  }
   setFeedback('Colours reset to defaults.');
   foregroundPicker.focus();
 };
@@ -299,7 +287,7 @@ resetConfirmDialog?.addEventListener('close', () => {
   applyGlobalReset();
 });
 
-copyCssButton?.addEventListener('click', async () => {
+copyCssButton?.addEventListener('click', () => {
   const fg = normaliseHex(foregroundPicker.value);
   const bg = normaliseHex(backgroundPicker.value);
 
@@ -308,11 +296,19 @@ copyCssButton?.addEventListener('click', async () => {
     return;
   }
 
-  const cssSnippet = buildCssSnippet(fg, bg);
+  if (cssPreview) {
+    cssPreview.textContent = buildCssSnippet(fg, bg);
+  }
+  copyCssDialog?.showModal();
+});
 
+copyCssDialog?.addEventListener('close', async () => {
+  if (copyCssDialog.returnValue !== 'confirm') return;
+  const fg = normaliseHex(foregroundPicker.value);
+  const bg = normaliseHex(backgroundPicker.value);
+  if (!fg || !bg) return;
   try {
-    await writeClipboardText(cssSnippet);
-    renderCssPreview(fg, bg);
+    await writeClipboardText(buildCssSnippet(fg, bg));
     setFeedback('Copied CSS snippet to clipboard.');
     foregroundPicker.focus();
   } catch {
