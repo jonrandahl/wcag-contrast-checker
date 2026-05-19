@@ -21,14 +21,41 @@ const backgroundResetButton = document.querySelector('[data-reset-target="backgr
 const resetFormButton = document.getElementById('reset-form');
 const copyCssButton = document.getElementById('copy-css');
 const copyFeedback = document.getElementById('copy-feedback');
+const cssPreview = document.getElementById('css-preview');
+const cssSnippet = document.querySelector('.css-snippet');
+const resetConfirmDialog = document.getElementById('reset-confirm-dialog');
 const preview = document.querySelector('.preview');
 const output = document.querySelector('output');
 const wcagReference = document.getElementById('wcag-reference');
 
+let feedbackTimeoutId;
+
 const setFeedback = (message, isError = false) => {
   if (!copyFeedback) return;
+
+  if (feedbackTimeoutId) {
+    clearTimeout(feedbackTimeoutId);
+  }
+
   copyFeedback.textContent = message;
   copyFeedback.classList.toggle('-error', isError);
+  copyFeedback.classList.toggle('-visible', Boolean(message));
+
+  if (!message) return;
+
+  feedbackTimeoutId = window.setTimeout(() => {
+    copyFeedback.classList.remove('-visible');
+    window.setTimeout(() => {
+      copyFeedback.textContent = '';
+      copyFeedback.classList.remove('-error');
+    }, 280);
+  }, 2400);
+};
+
+const renderCssPreview = (fg, bg) => {
+  if (!cssPreview || !cssSnippet) return;
+  cssPreview.textContent = buildCssSnippet(fg, bg);
+  cssSnippet.classList.remove('-hidden');
 };
 
 const setColours = (fg, bg) => {
@@ -243,10 +270,33 @@ backgroundResetButton?.addEventListener('click', () => {
   backgroundPicker.focus();
 });
 
-resetFormButton?.addEventListener('click', () => {
+const applyGlobalReset = () => {
   setColours(DEFAULT_FOREGROUND, DEFAULT_BACKGROUND);
+  if (cssSnippet) {
+    cssSnippet.classList.add('-hidden');
+  }
+  if (cssPreview) {
+    cssPreview.textContent = '';
+  }
   setFeedback('Colours reset to defaults.');
   foregroundPicker.focus();
+};
+
+resetFormButton?.addEventListener('click', () => {
+  if (resetConfirmDialog?.showModal) {
+    resetConfirmDialog.showModal();
+    return;
+  }
+
+  const confirmed = window.confirm('Reset both colours to defaults?');
+  if (confirmed) {
+    applyGlobalReset();
+  }
+});
+
+resetConfirmDialog?.addEventListener('close', () => {
+  if (resetConfirmDialog.returnValue !== 'confirm') return;
+  applyGlobalReset();
 });
 
 copyCssButton?.addEventListener('click', async () => {
@@ -262,6 +312,7 @@ copyCssButton?.addEventListener('click', async () => {
 
   try {
     await writeClipboardText(cssSnippet);
+    renderCssPreview(fg, bg);
     setFeedback('Copied CSS snippet to clipboard.');
     foregroundPicker.focus();
   } catch {

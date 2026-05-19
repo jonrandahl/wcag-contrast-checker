@@ -107,6 +107,7 @@
         <output form="colour-checker" aria-atomic="true"></output>
         <div class="export-actions">
           <div class="export-buttons">
+            <button type="button" id="copy-css">Copy CSS</button>
             <button
               type="button"
               id="reset-form"
@@ -115,10 +116,22 @@
             >
               Reset colours
             </button>
-            <button type="button" id="copy-css">Copy CSS (light + dark)</button>
           </div>
-          <p id="copy-feedback" role="status" aria-live="polite"></p>
+          <div class="export-preview">
+            <p id="copy-feedback" role="status" aria-live="polite"></p>
+            <pre class="css-snippet -hidden" aria-label="Generated CSS snippet preview"><code id="css-preview"></code></pre>
+          </div>
         </div>
+        <dialog id="reset-confirm-dialog" aria-labelledby="reset-confirm-title" aria-describedby="reset-confirm-message">
+          <form method="dialog" class="reset-confirm-form">
+            <h3 id="reset-confirm-title">Reset colours?</h3>
+            <p id="reset-confirm-message">This will restore foreground and background to defaults and close the CSS preview.</p>
+            <div class="reset-confirm-actions">
+              <button type="submit" value="cancel">Cancel</button>
+              <button type="submit" value="confirm" id="reset-confirm-accept">Reset colours</button>
+            </div>
+          </form>
+        </dialog>
       </section>
       <footer>
         <h2 class="visually-hidden">About this tool</h2>
