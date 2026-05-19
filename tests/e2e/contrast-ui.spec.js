@@ -71,26 +71,31 @@ test.describe('WCAG Contrast Checker UI', () => {
     await expect(page.locator('.contrast-checker .title')).toHaveCSS('color', 'rgb(255, 215, 0)');
   });
 
-  test('keeps CSS preview hidden until copy, then reveals matching snippet', async ({ page }) => {
+  test('opens copy dialog with CSS preview, copies on confirm', async ({ page }) => {
     const fg = page.locator('#foreground-hex');
     const bg = page.locator('#background-hex');
-    const copyButton = page.getByRole('button', { name: 'Copy CSS (light + dark)' });
-    const snippet = page.locator('.css-snippet');
+    const copyButton = page.getByRole('button', { name: 'Copy CSS' });
+    const copyDialog = page.locator('#copy-css-dialog');
+    const confirmButton = page.locator('#copy-css-confirm');
     const feedback = page.locator('#copy-feedback');
 
-    await expect(snippet).toHaveClass(/-hidden/);
+    await expect(copyDialog).not.toBeVisible();
 
     await fg.fill('#000000');
     await bg.fill('#ff0000');
     await copyButton.click();
 
-    await expect(snippet).not.toHaveClass(/-hidden/);
-    await expect(feedback).toContainText('Copied CSS snippet to clipboard.');
+    await expect(copyDialog).toBeVisible();
     await expect(page.locator('#css-preview')).toContainText('--colour-foreground: #000000;');
     await expect(page.locator('#css-preview')).toContainText('--colour-background: #ff0000;');
     await expect(page.locator('#css-preview')).toContainText('@media (prefers-color-scheme: dark)');
     await expect(page.locator('#css-preview')).toContainText('--colour-foreground: #ff0000;');
     await expect(page.locator('#css-preview')).toContainText('--colour-background: #000000;');
+
+    await confirmButton.click();
+
+    await expect(copyDialog).not.toBeVisible();
+    await expect(feedback).toContainText('Copied CSS snippet to clipboard.');
 
     const copiedText = await page.evaluate(() => globalThis.__copiedCssSnippet);
     expect(copiedText).toContain('--colour-foreground: #000000;');
@@ -98,21 +103,40 @@ test.describe('WCAG Contrast Checker UI', () => {
     expect(copiedText).toContain('@media (prefers-color-scheme: dark)');
   });
 
+  test('cancel in copy dialog does not write clipboard', async ({ page }) => {
+    const copyButton = page.getByRole('button', { name: 'Copy CSS' });
+    const copyDialog = page.locator('#copy-css-dialog');
+    const cancelButton = copyDialog.getByRole('button', { name: 'Cancel' });
+    const feedback = page.locator('#copy-feedback');
+
+    await copyButton.click();
+    await expect(copyDialog).toBeVisible();
+    await cancelButton.click();
+
+    await expect(copyDialog).not.toBeVisible();
+    await expect(feedback).not.toContainText('Copied');
+
+    const copiedText = await page.evaluate(() => globalThis.__copiedCssSnippet);
+    expect(copiedText).toBe('');
+  });
+
   test('resets both colours from export action reset button', async ({ page }) => {
     const fg = page.locator('#foreground-hex');
     const bg = page.locator('#background-hex');
-    const copyButton = page.getByRole('button', { name: 'Copy CSS (light + dark)' });
+    const copyButton = page.getByRole('button', { name: 'Copy CSS' });
     const resetButton = page.getByRole('button', { name: 'Reset both colours to defaults' });
     const resetDialog = page.locator('#reset-confirm-dialog');
     const confirmResetButton = page.locator('#reset-confirm-accept');
+    const copyDialog = page.locator('#copy-css-dialog');
+    const confirmCopyButton = page.locator('#copy-css-confirm');
     const feedback = page.locator('#copy-feedback');
-    const snippet = page.locator('.css-snippet');
 
     await fg.fill('#112233');
     await bg.fill('#ddeeff');
     await copyButton.click();
-
-    await expect(snippet).not.toHaveClass(/-hidden/);
+    await expect(copyDialog).toBeVisible();
+    await confirmCopyButton.click();
+    await expect(copyDialog).not.toBeVisible();
 
     await resetButton.click();
     await expect(resetDialog).toBeVisible();
@@ -121,6 +145,5 @@ test.describe('WCAG Contrast Checker UI', () => {
     await expect(fg).toHaveValue('#000000');
     await expect(bg).toHaveValue('#ffffff');
     await expect(feedback).toContainText('Colours reset to defaults.');
-    await expect(snippet).toHaveClass(/-hidden/);
   });
 });
