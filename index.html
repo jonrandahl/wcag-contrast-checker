@@ -119,9 +119,18 @@
           </div>
           <div class="export-preview">
             <p id="copy-feedback" role="status" aria-live="polite"></p>
-            <pre class="css-snippet -hidden" aria-label="Generated CSS snippet preview"><code id="css-preview"></code></pre>
           </div>
         </div>
+        <dialog id="copy-css-dialog" aria-labelledby="copy-css-dialog-title">
+          <form method="dialog" class="copy-css-form">
+            <h3 id="copy-css-dialog-title">Copy CSS</h3>
+            <pre class="css-snippet" aria-label="Generated CSS snippet"><code id="css-preview"></code></pre>
+            <div class="copy-css-actions">
+              <button type="submit" value="cancel">Cancel</button>
+              <button type="submit" value="confirm" id="copy-css-confirm">Copy to clipboard</button>
+            </div>
+          </form>
+        </dialog>
         <dialog id="reset-confirm-dialog" aria-labelledby="reset-confirm-title" aria-describedby="reset-confirm-message">
           <form method="dialog" class="reset-confirm-form">
             <h3 id="reset-confirm-title">Reset colours?</h3>
