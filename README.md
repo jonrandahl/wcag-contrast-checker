@@ -3,7 +3,7 @@
 A web app for checking colour contrast ratios against WCAG accessibility
 standards.
 
-[Interactive demo on CodePen](https://codepen.io/editor/jonrandahl/pen/019e25b8-38f8-75b4-bd36-204689d0cba7)
+[Interactive demo on CodePen](https://codepen.io/jonrandahl/pen/ogYzJVX)
 
 ## Understanding Colour Contrast and WCAG
 
