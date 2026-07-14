@@ -3,6 +3,8 @@
 A web app for checking colour contrast ratios against WCAG accessibility
 standards.
 
+[Interactive demo on CodePen](https://codepen.io/jonrandahl/pen/ogYzJVX)
+
 ## Understanding Colour Contrast and WCAG
 
 Colour contrast is a measure of the difference in brightness between text (or
